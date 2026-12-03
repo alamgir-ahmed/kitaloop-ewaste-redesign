@@ -11,14 +11,16 @@ A self-initiated **concept redesign** of an e-waste recycling business website, 
 
 ## Results (Google PageSpeed Insights, lab data, mobile)
 
-Both home pages tested in the same minute (3 Dec 2026, 8:58 PM GMT+8, Lighthouse 13.6.0, Moto G Power, Slow 4G):
+Current version (visual parity with the reference layout), both home pages tested back-to-back on 4 Dec 2026, 1:46–1:47 AM GMT+8 (Lighthouse 13.6.0, Moto G Power, Slow 4G):
 
 | | Reference home page | Kitaloop home page |
 |---|---|---|
-| Performance | 73 (other runs today: 78, 84) | **100** |
-| Accessibility / Best practices / SEO | 97 / 96 / 92 | **100 / 100 / 100** |
-| LCP · TBT · Speed Index | 2.6 s · 600 ms · 5.7 s | **1.0 s · 0 ms · 1.1 s** |
-| Desktop Performance | 75 | **100** |
+| Performance | 78 (other run: 79) | **100** |
+| Accessibility / Best practices / SEO | 97 / 96 / 100 | **100 / 100 / 100** |
+| LCP · TBT · Speed Index | 2.6 s · 420 ms · 5.8 s | **1.0 s · 0 ms · 1.2 s** |
+| Desktop Performance | 76 | **100** |
+
+Single lab runs; local repeat runs scored 99–100. v1 results are kept for history in the results doc. Section-by-section visual comparison: [`docs/visual-audit/`](docs/visual-audit/README.md).
 
 Full numbers, report links and test conditions: [`docs/03-results.md`](docs/03-results.md). Audit: [`docs/01-audit-and-baseline.md`](docs/01-audit-and-baseline.md). Strategy: [`docs/02-redesign-strategy.md`](docs/02-redesign-strategy.md).
 

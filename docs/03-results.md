@@ -3,7 +3,50 @@
 **Live redesign:** https://kitaloop-ewaste-redesign.vercel.app (Vercel Hobby, project `alamgir8/kitaloop-ewaste-redesign`, deployed from `main`)
 **Reference site:** https://techwastesmsia.my/ (real business, not affiliated)
 
-## Same-conditions PageSpeed Insights comparison (home pages)
+## v2 — Visual-parity version (current production, commit `9599d55`)
+
+The home page was rebuilt to follow the reference layout section by section (see [`visual-audit/README.md`](visual-audit/README.md)), using licensed photos, original illustrations and fictional names instead of the reference's own assets.
+
+Both URLs were submitted to PageSpeed Insights one after the other on **4 Dec 2026, 1:46–1:47 AM GMT+8** (Lighthouse 13.6.0, HeadlessChromium 157; mobile = emulated Moto G Power, Slow 4G). Lab data, single runs.
+
+| Metric | Reference — mobile | **Kitaloop v2 — mobile** | Reference — desktop | **Kitaloop v2 — desktop** |
+|---|---|---|---|---|
+| Performance | 78 | **100** | 76 | **100** |
+| Accessibility | 97 | **100** | 97 | **100** |
+| Best Practices | 96 | **100** | 96 | **100** |
+| SEO | 100 | **100** | 100 | **100** |
+| First Contentful Paint | 2.6 s | **1.0 s** | 0.5 s | **0.3 s** |
+| Largest Contentful Paint | 2.6 s | **1.0 s** | 1.0 s | **0.3 s** |
+| Total Blocking Time | 420 ms | **0 ms** | 530 ms | **0 ms** |
+| Cumulative Layout Shift | 0 | **0.004** | 0.001 | **0.004** |
+| Speed Index | 5.8 s | **1.2 s** | 1.1 s | **0.5 s** |
+
+Reports:
+- Kitaloop v2: https://pagespeed.web.dev/analysis/https-kitaloop-ewaste-redesign-vercel-app/81bgaamb7y7i230k8o4scd
+- Reference: https://pagespeed.web.dev/analysis/https-techwastesmsia-my/zrf5ijco310e1kb9pueb37
+
+Unedited screenshots: `docs/psi/v2/`.
+
+All v2 live runs recorded: Kitaloop mobile 100/100/100/100 at 1:39 AM (build `3406b36`) and at 1:46 AM (build `9599d55`); desktop 100/100/100/100 both times. Reference mobile Performance 79 (1:39 AM) and 78 (1:47 AM). Local Lighthouse 13.7 (mobile, home) on `9599d55`: 99, 100, 100 over three runs — the 99 run had TBT ~70 ms, so 100 is typical, not guaranteed on every run.
+
+### How 100 was kept with full visuals
+- Every photo/product image is `<picture>` with AVIF + WebP, `srcset`/`sizes`, explicit width/height, lazy-loaded below the fold. The above-the-fold hero is CSS + inline SVG, so LCP is the H1 text.
+- Fonts subset and self-hosted (Inter variable 25 KB preloaded; Archivo 800, Montserrat), with metric-matched fallbacks to avoid layout shift.
+- CSS inlined and minified; one small deferred JS file; scroll effects use CSS scroll timelines and IntersectionObserver instead of scroll listeners.
+- All fonts/images are content-hashed at build and served with `immutable` caching; un-hashed files get a 1-day cache.
+
+Page weight (live, mobile): 7 requests on first load (HTML, JS, 4 fonts, 1 card image); 22 requests / ~263 KB transferred after scrolling the whole page (17 images). Reference: 113 requests.
+
+### Remaining limitations (v2)
+- CLS is 0.002–0.004, not 0 — it still scores 100 (good threshold is 0.1).
+- Lighthouse flags one "non-composited animation" (the scroll-progress bar); it does not affect the score.
+- Same caveats as v1 below: lab data only, no analytics/ads on Kitaloop, fictional company, home pages compared.
+
+---
+
+## v1 — First redesign (history)
+
+### Same-conditions PageSpeed Insights comparison (home pages)
 
 Both URLs were submitted to PageSpeed Insights within the same minute: **3 Dec 2026, 8:58 PM GMT+8** — Lighthouse 13.6.0, HeadlessChromium 157. Mobile = emulated Moto G Power, Slow 4G throttling. Lab data, single runs.
 
