@@ -3,7 +3,28 @@
   <div class="wrap">
     <p class="crumbs"><a href="/">Home</a> / Rates</p>
     <h1>What we pay for your electronics</h1>
-    <p class="lead">Every rate is published here and on the crew's checklist. Search for an item, or estimate a whole load on the home page.</p>
+    <p class="lead">Every rate is published here and on the crew's checklist. Estimate a whole load below, or search every item we accept.</p>
+  </div>
+</section>
+
+<section class="section section-tint" id="estimate" aria-labelledby="estimate-h">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">Instant estimate</p>
+      <h2 id="estimate-h">What are your old devices worth?</h2>
+      <p>Add the items you have. The estimate updates as you go — then book with one tap and your list comes with you.</p>
+    </div>
+    <form class="estimator" data-estimator action="/book" method="get" novalidate>
+      {{estimator_items}}
+      <aside class="est-summary" aria-labelledby="est-total-label">
+        <p class="est-label" id="est-total-label">Estimated payout</p>
+        <p class="est-total" data-est-total aria-live="polite">RM0</p>
+        <p class="est-count" data-est-count>No items added yet</p>
+        <button class="btn btn-dark btn-block" type="submit" data-est-book>Book with these items <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+        <button class="btn-text" type="button" data-est-reset>Clear all</button>
+        <p class="est-note">Ranges cover model and condition; the crew confirms the final price at collection.</p>
+      </aside>
+    </form>
   </div>
 </section>
 

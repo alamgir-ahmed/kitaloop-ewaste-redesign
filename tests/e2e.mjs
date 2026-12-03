@@ -8,7 +8,7 @@ const PAGES = ['/', '/rates', '/business', '/faq', '/about', '/book'];
 const WIDTHS = [375, 768, 1024, 1440];
 let pass = 0, fail = 0;
 const results = [];
-const check = (name, ok, info = '') => {
+const check = (name, ok, info = '') => { if (!ok) console.log('FAIL', name, info);
   ok ? pass++ : fail++;
   results.push(`${ok ? 'PASS' : 'FAIL'}  ${name}${info ? '  — ' + info : ''}`);
 };
@@ -109,7 +109,7 @@ for (const path of PAGES) {
 
 // 6. Estimator → booking prefill
 {
-  const { page } = await open('/');
+  const { page } = await open('/rates');
   const add = (id) => page.locator(`[data-estimator] .stepper[data-id="${id}"] [data-step="1"]`).click();
   await add('laptop'); await add('laptop'); await add('phone');
   const total = await page.locator('[data-est-total]').textContent();
@@ -154,11 +154,11 @@ for (const path of PAGES) {
   check('booking: 4-digit postcode rejected', (await page.locator('#postcode-err').textContent()).includes('5 digits'));
   await page.fill('#postcode', '43300');
   // next Sunday
-  const sunday = await page.evaluate(() => { const d = new Date(); d.setDate(d.getDate() + ((7 - d.getDay()) % 7 || 7)); return d.toISOString().slice(0, 10); });
+  const sunday = await page.evaluate(() => { const d = new Date(); d.setDate(d.getDate() + ((7 - d.getDay()) % 7 || 7)); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; });
   await page.fill('#pickup-date', sunday);
   await page.locator('#pickup-date').blur();
   check('booking: Sunday rejected', (await page.locator('#date-err').textContent()).includes('Sundays'));
-  const weekday = await page.evaluate(() => { const d = new Date(); d.setDate(d.getDate() + 2); if (d.getDay() === 0) d.setDate(d.getDate() + 1); return d.toISOString().slice(0, 10); });
+  const weekday = await page.evaluate(() => { const d = new Date(); d.setDate(d.getDate() + 2); if (d.getDay() === 0) d.setDate(d.getDate() + 1); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; });
   await page.fill('#pickup-date', weekday);
   await page.locator('label.choice:has(input[value="business"])').click();
   await page.locator('.book-step:not([hidden]) [data-next]').click();
@@ -166,7 +166,7 @@ for (const path of PAGES) {
   await page.fill('#company', 'Contoh Sdn Bhd');
   await page.locator('label.choice:has(input[value="12pm – 3pm"])').click();
   await page.locator('.book-step:not([hidden]) [data-next]').click();
-  check('booking: review step shown', await page.locator('#s3-h').isVisible());
+  check('booking: review step shown', await page.locator('#s3-h').isVisible(), JSON.stringify(await page.$$eval('.error', (e) => e.filter((x) => x.textContent).map((x) => x.id + ':' + x.textContent))) + ' active=' + await page.evaluate(() => document.activeElement.id + '|' + document.activeElement.className));
   const review = await page.locator('[data-review]').textContent();
   check('booking: review lists items, contact and window', review.includes('1 × Rack or tower server') && review.includes('Contoh Sdn Bhd') && review.includes('12pm – 3pm'));
   await page.locator('button[type=submit]').click();

@@ -1,31 +1,36 @@
 {{> icons}}
 <a class="skip" href="#main">Skip to content</a>
-<aside class="concept-bar" aria-label="Concept notice">
-  <div class="wrap">
-    <p><svg class="ico" aria-hidden="true"><use href="#i-info"/></svg><span><strong>Concept redesign.</strong> Kitaloop is a fictional company — rates, forms and contacts are for demonstration only.</span> <a href="{{portfolio}}/projects/kitaloop-ewaste-redesign">See the case study</a></p>
+<div class="scroll-progress" aria-hidden="true"></div>
+<div class="topbar" role="region" aria-label="Opening hours and contact">
+  <div class="wrap topbar-row">
+    <p class="topbar-info">
+      <span class="open-status" data-open-status><span class="dot" aria-hidden="true"></span><span data-open-text>Mon–Fri 10am–6pm · Sat 10am–3pm</span></span>
+      <a href="tel:+60300000000">03-0000 0000</a>
+      <a href="mailto:hello@kitaloop.example" class="hide-sm">hello@kitaloop.example</a>
+    </p>
+    <p class="topbar-concept"><strong>Concept redesign</strong> · fictional company · <a href="{{portfolio}}/projects/kitaloop-ewaste-redesign">Case study</a></p>
   </div>
-</aside>
+</div>
 <header class="site-header" data-header>
   <div class="wrap header-row">
-    <a class="logo" href="/" aria-label="Kitaloop home">
-      <svg class="logo-mark" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#c8f04a"/><path d="M29 20a9 9 0 1 1-2.6-6.4" fill="none" stroke="#0f2a1f" stroke-width="3.4" stroke-linecap="round"/><path d="M27.5 8.5v5.6h-5.6" fill="none" stroke="#0f2a1f" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/><rect x="16.5" y="16.5" width="7" height="7" rx="1.6" fill="#0f2a1f"/></svg>
-      <span class="logo-word">kitaloop</span>
+    <a class="logo" href="/" aria-label="kitaloop Recycling, home">
+      <svg class="logo-mark" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#00a8a8"/><path d="M29 20a9 9 0 1 1-2.6-6.4" fill="none" stroke="#0b1a2b" stroke-width="3.4" stroke-linecap="round"/><path d="M27.5 8.5v5.6h-5.6" fill="none" stroke="#0b1a2b" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/><rect x="16.5" y="16.5" width="7" height="7" rx="1.6" fill="#0b1a2b"/></svg>
+      <span class="logo-text"><span class="logo-word">kitaloop</span> <span class="logo-sub">Recycling</span></span>
     </a>
     <nav class="main-nav" id="main-nav" aria-label="Main">
       <ul>
+        <li><a href="/"{{nav:home}}>Home</a></li>
         <li><a href="/rates"{{nav:rates}}>Rates</a></li>
         <li><a href="/business"{{nav:business}}>For business</a></li>
-        <li><a href="/#how">How it works</a></li>
         <li><a href="/faq"{{nav:faq}}>FAQ</a></li>
-        <li><a href="/about"{{nav:about}}>About</a></li>
+        <li><a href="/about"{{nav:about}}>About us</a></li>
       </ul>
       <div class="nav-contact">
-        <p class="open-status" data-open-status><span class="dot" aria-hidden="true"></span><span data-open-text>Mon–Fri 10am–6pm · Sat 10am–3pm</span></p>
         <a href="tel:+60300000000" class="nav-phone"><svg class="ico" aria-hidden="true"><use href="#i-call"/></svg>03-0000 0000</a>
       </div>
     </nav>
     <div class="header-actions">
-      <a class="btn btn-lime btn-sm header-cta" href="/book"{{nav:book}}>Book a pickup</a>
+      <a class="btn btn-lime btn-pill btn-sm header-cta" href="/book"{{nav:book}}>Request Pick-Up <svg class="ico" aria-hidden="true"><use href="#i-arrow-ur"/></svg></a>
       <button class="menu-btn" type="button" aria-expanded="false" aria-controls="main-nav" data-menu-btn>
         <svg class="ico" aria-hidden="true"><use href="#i-menu"/></svg><span class="sr-only">Menu</span>
       </button>

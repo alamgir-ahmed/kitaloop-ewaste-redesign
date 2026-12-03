@@ -53,14 +53,16 @@ function ratesTabs() {
   const panels = rates.categories
     .map((c, i) => {
       const rows = c.items
-        .map((it) => `<tr data-name="${esc(it.name.toLowerCase())}"><th scope="row">${esc(it.name)}</th><td>${range(it)}</td></tr>`)
+        .map((it) => `<tr data-name="${esc(it.name.toLowerCase())}"><th scope="row">${esc(it.name)}</th><td><span class="price">${range(it)}</span></td></tr>`)
         .join('');
       return `<div class="tabpanel" role="tabpanel" id="panel-${c.id}" aria-labelledby="tab-${c.id}" tabindex="0"${i === 0 ? '' : ' hidden'}>
+<div class="panel-head"><h3>${esc(c.name)}</h3><p>Rates in RM</p></div>
 ${c.lead ? `<p class="panel-lead">${esc(c.lead)}</p>` : ''}
-<table class="rate-table"><caption class="sr-only">${esc(c.name)} rates in Malaysian ringgit</caption><thead><tr><th scope="col">Item</th><th scope="col">We pay</th></tr></thead><tbody>${rows}</tbody></table></div>`;
+<table class="rate-table"><caption class="sr-only">${esc(c.name)} rates in Malaysian ringgit</caption><thead class="sr-only"><tr><th scope="col">Item</th><th scope="col">We pay</th></tr></thead><tbody>${rows}</tbody></table>
+<p class="panel-cta"><a class="btn btn-lime btn-pill btn-caps" href="/book">Request a pickup</a></p></div>`;
     })
     .join('\n');
-  return `<div class="tabs" data-tabs><div class="tablist" role="tablist" aria-label="Rate categories">${tabs}</div>${panels}</div>`;
+  return `<div class="tabs" data-tabs><div class="tablist" role="tablist" aria-label="Rate categories" aria-orientation="vertical">${tabs}</div><div class="tabpanels">${panels}</div></div>`;
 }
 
 function allRatesFlat() {

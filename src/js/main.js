@@ -25,19 +25,27 @@
     matchMedia('(min-width: 961px)').addEventListener('change', (e) => { if (e.matches) setOpen(false); });
   }
 
+
+  /* ---------- header colour on scroll + back-to-top (IntersectionObserver, no scroll handlers) ---------- */
+  const header = $('[data-header]');
+  const toTop = $('[data-to-top]');
+  if (header && 'IntersectionObserver' in window) {
+    const mk = (top) => { const s = document.createElement('div'); s.style.cssText = `position:absolute;top:${top}px;left:0;width:1px;height:1px;pointer-events:none`; s.setAttribute('aria-hidden', 'true'); document.body.prepend(s); return s; };
+    new IntersectionObserver(([e]) => header.classList.toggle('is-scrolled', !e.isIntersecting)).observe(mk(160));
+    if (toTop) new IntersectionObserver(([e]) => toTop.classList.toggle('is-visible', !e.isIntersecting)).observe(mk(Math.round(innerHeight * 1.5)));
+  }
+
   /* ---------- open / closed status (Malaysia time) ---------- */
-  const status = $('[data-open-status]');
-  if (status) {
+  const statuses = $$('[data-open-status]');
+  if (statuses.length) {
     const parts = new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Kuala_Lumpur', weekday: 'short', hour: 'numeric', minute: 'numeric', hourCycle: 'h23' }).formatToParts(new Date());
     const get = (t) => parts.find((p) => p.type === t).value;
     const day = get('weekday');
     const mins = +get('hour') * 60 + +get('minute');
     const close = day === 'Sun' ? 0 : day === 'Sat' ? 15 * 60 : 18 * 60;
     const open = mins >= 10 * 60 && mins < close;
-    status.classList.toggle('is-closed', !open);
-    $('[data-open-text]', status).textContent = open
-      ? `Open now · until ${day === 'Sat' ? '3pm' : '6pm'}`
-      : 'Closed now · book online any time';
+    const text = open ? `Open now · until ${day === 'Sat' ? '3pm' : '6pm'}` : 'Closed now · book online any time';
+    statuses.forEach((st) => { st.classList.toggle('is-closed', !open); $('[data-open-text]', st).textContent = text; });
   }
 
   /* ---------- tabs (WAI-ARIA pattern, arrow keys) ---------- */
@@ -207,8 +215,14 @@
       // Skip when focus moves to a submit/next button: that click validates everything anyway,
       // and removing error text mid-click would shift the button away from the pointer.
       if (e.relatedTarget && e.relatedTarget.matches('[type="submit"], [data-next]')) return;
-      if (f.matches('[data-validate]') && (f.value || f.getAttribute('aria-invalid') === 'true')) validateField(f);
+      // On blur only add errors; clearing happens live while typing (below), so the layout
+      // never shifts under the pointer at the moment the user clicks the next control.
+      if (f.matches('[data-validate]') && f.value && f.getAttribute('aria-invalid') !== 'true') validateField(f);
     }, true);
+    form.addEventListener('input', (e) => {
+      const f = e.target;
+      if (f.matches('[data-validate]') && f.getAttribute('aria-invalid') === 'true') validateField(f);
+    });
     form.addEventListener('change', (e) => {
       if (e.target.matches('input[type="radio"][required], input[type="checkbox"][required]')) validateField(e.target);
     });
@@ -229,7 +243,7 @@
     // Date input: tomorrow minimum.
     const date = $('#pickup-date', book);
     const t = new Date(); t.setDate(t.getDate() + 1);
-    date.min = t.toISOString().slice(0, 10);
+    date.min = `${t.getFullYear()}-${String(t.getMonth() + 1).padStart(2, '0')}-${String(t.getDate()).padStart(2, '0')}`;
 
     const refreshSummary = () => {
       const tt = tally(rows);
