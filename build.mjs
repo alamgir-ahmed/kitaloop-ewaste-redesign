@@ -5,7 +5,7 @@
 //   3. filling {{variables}} and generated blocks (rate tables, estimator rows),
 //   4. inlining the minified stylesheet (no render-blocking CSS request),
 //   5. fingerprinting the JavaScript file for long-term caching.
-import { readFileSync, writeFileSync, mkdirSync, readdirSync, rmSync, cpSync, statSync } from 'node:fs';
+import { readFileSync, writeFileSync, mkdirSync, readdirSync, rmSync, cpSync, statSync, renameSync } from 'node:fs';
 import { join, basename } from 'node:path';
 import { createHash } from 'node:crypto';
 
@@ -109,7 +109,7 @@ cpSync(join(ROOT, 'public'), DIST, { recursive: true });
 const css = minifyCss(read(join(SRC, 'styles/main.css')));
 const jsSrc = read(join(SRC, 'js/main.js'));
 const hash = createHash('sha256').update(jsSrc).digest('hex').slice(0, 10);
-const jsName = `/assets/app.${hash}.js`;
+const jsName = `/assets/app.${hash}.js`; // already fingerprinted
 writeFileSync(join(DIST, jsName), jsSrc);
 
 // ---------- pages ----------
@@ -159,6 +159,32 @@ for (const file of pages) {
 
   writeFileSync(join(DIST, file), minifyHtml(html));
   if (!meta.noindex) sitemap.push(canonical);
+}
+
+// ---------- fingerprint static assets (fonts, images) for safe immutable caching ----------
+// Every file under dist/assets/{fonts,img} (except share/app icons, which other sites link to by name)
+// is renamed to name.<hash>.ext and every reference in the generated HTML/manifest is rewritten.
+{
+  const walk = (dir) => readdirSync(dir, { withFileTypes: true }).flatMap((d) => (d.isDirectory() ? walk(join(dir, d.name)) : [join(dir, d.name)]));
+  const keep = /og-kitaloop|apple-touch-icon|icon-512/;
+  const map = [];
+  for (const file of [...walk(join(DIST, 'assets/fonts')), ...walk(join(DIST, 'assets/img'))]) {
+    if (keep.test(file)) continue;
+    const h = createHash('sha256').update(readFileSync(file)).digest('hex').slice(0, 10);
+    const dot = file.lastIndexOf('.');
+    const hashed = `${file.slice(0, dot)}.${h}${file.slice(dot)}`;
+    renameSync(file, hashed);
+    map.push([file.slice(DIST.length), hashed.slice(DIST.length)]);
+  }
+  map.sort((a, b) => b[0].length - a[0].length);
+  const targets = walk(DIST).filter((f) => /\.(html|webmanifest)$/.test(f));
+  for (const t of targets) {
+    let txt = read(t);
+    for (const [from, to] of map) txt = txt.split(from + ' ').join(to + ' ').split(from + '"').join(to + '"').split(from + ')').join(to + ')').split(from + ',').join(to + ',');
+    writeFileSync(t, txt);
+  }
+  const unresolved = targets.flatMap((t) => [...read(t).matchAll(/\/assets\/(?:img|fonts)\/[^"' ),]+/g)].map((m) => m[0])).filter((u) => !/\.[0-9a-f]{10}\.|og-kitaloop|apple-touch-icon|icon-512/.test(u));
+  if (unresolved.length) throw new Error('Un-fingerprinted asset references: ' + [...new Set(unresolved)].join(', '));
 }
 
 writeFileSync(
