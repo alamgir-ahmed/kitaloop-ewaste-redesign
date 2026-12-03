@@ -11,10 +11,14 @@ A self-initiated **concept redesign** of an e-waste recycling business website, 
 
 ## Results (Google PageSpeed Insights, lab data, mobile)
 
+Both home pages tested in the same minute (3 Dec 2026, 8:58 PM GMT+8, Lighthouse 13.6.0, Moto G Power, Slow 4G):
+
 | | Reference home page | Kitaloop home page |
 |---|---|---|
-| Performance | 78–84 (two runs, 3 Dec 2026) | see `docs/03-results.md` |
-| Accessibility / Best practices / SEO | 97 / 96 / 92 | see `docs/03-results.md` |
+| Performance | 73 (other runs today: 78, 84) | **100** |
+| Accessibility / Best practices / SEO | 97 / 96 / 92 | **100 / 100 / 100** |
+| LCP · TBT · Speed Index | 2.6 s · 600 ms · 5.7 s | **1.0 s · 0 ms · 1.1 s** |
+| Desktop Performance | 75 | **100** |
 
 Full numbers, report links and test conditions: [`docs/03-results.md`](docs/03-results.md). Audit: [`docs/01-audit-and-baseline.md`](docs/01-audit-and-baseline.md). Strategy: [`docs/02-redesign-strategy.md`](docs/02-redesign-strategy.md).
 
