@@ -1,0 +1,252 @@
+{
+  "note": "Illustrative rates for a fictional business (concept project). Not real prices.",
+  "categories": [
+    {
+      "id": "computers",
+      "name": "Computers & servers",
+      "icon": "i-server",
+      "items": [
+        {
+          "id": "server",
+          "name": "Rack or tower server",
+          "unit": "each",
+          "low": 12,
+          "high": 20,
+          "est": true
+        },
+        {
+          "id": "desktop",
+          "name": "Desktop tower (CPU)",
+          "unit": "each",
+          "low": 8,
+          "high": 14,
+          "est": true
+        },
+        {
+          "id": "laptop",
+          "name": "Laptop, not working",
+          "unit": "each",
+          "low": 8,
+          "high": 15,
+          "est": true
+        },
+        {
+          "id": "ups",
+          "name": "UPS unit",
+          "unit": "each",
+          "low": 1,
+          "high": 2
+        },
+        {
+          "id": "network",
+          "name": "Routers, switches and modems",
+          "unit": "kg",
+          "low": 0.8,
+          "high": 1.2
+        },
+        {
+          "id": "peripherals",
+          "name": "Keyboards, mice and docks",
+          "unit": "kg",
+          "low": 0.4,
+          "high": 0.6
+        }
+      ]
+    },
+    {
+      "id": "screens",
+      "name": "Screens & TVs",
+      "icon": "i-monitor",
+      "items": [
+        {
+          "id": "monitor",
+          "name": "Flat monitor up to 27\"",
+          "unit": "each",
+          "low": 4,
+          "high": 8,
+          "est": true
+        },
+        {
+          "id": "crt",
+          "name": "CRT monitor or TV",
+          "unit": "each",
+          "low": 3,
+          "high": 5
+        },
+        {
+          "id": "tv",
+          "name": "Flat TV 32\"–49\"",
+          "unit": "each",
+          "low": 4,
+          "high": 8,
+          "est": true
+        },
+        {
+          "id": "tvlarge",
+          "name": "Flat TV 50\" and above",
+          "unit": "each",
+          "low": 6,
+          "high": 10
+        }
+      ]
+    },
+    {
+      "id": "office",
+      "name": "Printers & office",
+      "icon": "i-printer",
+      "items": [
+        {
+          "id": "printer",
+          "name": "Inkjet printer",
+          "unit": "each",
+          "low": 1,
+          "high": 3,
+          "est": true
+        },
+        {
+          "id": "laser",
+          "name": "Laser printer or multifunction",
+          "unit": "each",
+          "low": 3,
+          "high": 6
+        },
+        {
+          "id": "scanner",
+          "name": "Scanner or fax machine",
+          "unit": "each",
+          "low": 1,
+          "high": 3
+        },
+        {
+          "id": "projector",
+          "name": "Projector",
+          "unit": "each",
+          "low": 3,
+          "high": 8
+        }
+      ]
+    },
+    {
+      "id": "mobile",
+      "name": "Phones & tablets",
+      "icon": "i-phone",
+      "items": [
+        {
+          "id": "phone",
+          "name": "Smartphone, not working",
+          "unit": "each",
+          "low": 3,
+          "high": 8,
+          "est": true
+        },
+        {
+          "id": "tablet",
+          "name": "Tablet, not working",
+          "unit": "each",
+          "low": 4,
+          "high": 8
+        },
+        {
+          "id": "featurephone",
+          "name": "Basic mobile phone",
+          "unit": "each",
+          "low": 1,
+          "high": 2
+        }
+      ]
+    },
+    {
+      "id": "home",
+      "name": "Home appliances",
+      "icon": "i-appliance",
+      "items": [
+        {
+          "id": "microwave",
+          "name": "Microwave oven",
+          "unit": "each",
+          "low": 2,
+          "high": 4
+        },
+        {
+          "id": "fan",
+          "name": "Fan",
+          "unit": "each",
+          "low": 2,
+          "high": 3
+        },
+        {
+          "id": "smallappliance",
+          "name": "Small appliances (kettles, blenders)",
+          "unit": "kg",
+          "low": 0.3,
+          "high": 0.6
+        }
+      ]
+    },
+    {
+      "id": "audio",
+      "name": "Audio & gaming",
+      "icon": "i-console",
+      "items": [
+        {
+          "id": "console",
+          "name": "Game console",
+          "unit": "each",
+          "low": 3,
+          "high": 8
+        },
+        {
+          "id": "player",
+          "name": "DVD or Blu-ray player",
+          "unit": "each",
+          "low": 1,
+          "high": 3
+        },
+        {
+          "id": "speakers",
+          "name": "Speakers or stereo system",
+          "unit": "each",
+          "low": 1,
+          "high": 5
+        }
+      ]
+    },
+    {
+      "id": "working",
+      "name": "Working devices",
+      "icon": "i-spark",
+      "lead": "Devices that power on and pass a quick check earn far more. Send a photo of the device running when you book.",
+      "items": [
+        {
+          "id": "laptop-mid",
+          "name": "Working laptop, Core i5 / Ryzen 5 (8th gen or newer)",
+          "unit": "each",
+          "low": 60,
+          "high": 320,
+          "est": true
+        },
+        {
+          "id": "laptop-high",
+          "name": "Working laptop, Core i7 / Ryzen 7 or MacBook 2020+",
+          "unit": "each",
+          "low": 120,
+          "high": 520
+        },
+        {
+          "id": "phone-working",
+          "name": "Working smartphone",
+          "unit": "each",
+          "low": 30,
+          "high": 150
+        },
+        {
+          "id": "monitor-working",
+          "name": "Working monitor or projector",
+          "unit": "each",
+          "low": 15,
+          "high": 40
+        }
+      ]
+    }
+  ]
+}

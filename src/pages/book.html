@@ -1,0 +1,152 @@
+<!--meta {"title":"Book a free e-waste pickup | Kitaloop","description":"Book a free doorstep e-waste collection in the Klang Valley in three short steps: choose your items, pick a date and time window, and review.","path":"/book","nav":"book","bodyClass":"page-book"} -->
+<section class="page-hero">
+  <div class="wrap">
+    <p class="crumbs"><a href="/">Home</a> / Book a pickup</p>
+    <h1>Book a free pickup</h1>
+    <p class="lead">Three short steps. You will see your estimate before you confirm, and nothing is charged — ever.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap book-layout">
+    <div>
+      <ol class="progress" aria-label="Booking progress">
+        <li data-state="current" aria-current="step"><span>Your items</span></li>
+        <li data-state="todo"><span>Pickup details</span></li>
+        <li data-state="todo"><span>Review &amp; confirm</span></li>
+      </ol>
+
+      <form class="form-card" data-book novalidate action="#" method="post">
+        <!-- Step 1 -->
+        <fieldset class="book-step" aria-labelledby="s1-h">
+          <h2 id="s1-h" tabindex="-1">What are we collecting?</h2>
+          <p class="muted">Open a category and add quantities. Rates shown are for non-working items unless stated.</p>
+          {{book_items}}
+          <p class="error" id="items-err" role="alert"></p>
+          <p class="inline-total"><span>Estimated payout</span><strong data-sum-total>RM0</strong></p>
+          <div class="field" style="margin-top:1rem">
+            <label class="check"><input type="checkbox" id="donate" name="donate"><span><strong>Donate instead of being paid.</strong> We will put the value towards community collection drives.</span></label>
+          </div>
+          <div class="step-nav"><button class="btn btn-dark" type="button" data-next>Continue to pickup details <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></button></div>
+        </fieldset>
+
+        <!-- Step 2 -->
+        <fieldset class="book-step" aria-labelledby="s2-h" hidden>
+          <h2 id="s2-h" tabindex="-1">Where and when?</h2>
+          <div class="field">
+            <span class="label" id="cust-l">I am booking for</span>
+            <div class="choice-row" role="radiogroup" aria-labelledby="cust-l">
+              <label class="choice"><input type="radio" name="customer" value="home" checked><span>My home</span></label>
+              <label class="choice"><input type="radio" name="customer" value="business"><span>A business or school</span></label>
+            </div>
+          </div>
+          <div class="grid-2">
+            <div class="field">
+              <label for="name">Full name <span class="req" aria-hidden="true">*</span></label>
+              <input type="text" id="name" name="name" autocomplete="name" data-validate="required" aria-describedby="name-err" required>
+              <p class="error" id="name-err"></p>
+            </div>
+            <div class="field" data-company hidden>
+              <label for="company">Company or school name <span class="req" aria-hidden="true">*</span></label>
+              <input type="text" id="company" name="company" autocomplete="organization" aria-describedby="company-err">
+              <p class="error" id="company-err"></p>
+            </div>
+            <div class="field">
+              <label for="phone">WhatsApp number <span class="req" aria-hidden="true">*</span></label>
+              <input type="tel" id="phone" name="phone" autocomplete="tel" inputmode="tel" placeholder="012-345 6789" data-validate="required phone" aria-describedby="phone-hint phone-err" required>
+              <p class="hint" id="phone-hint">We send your crew's arrival updates here.</p>
+              <p class="error" id="phone-err"></p>
+            </div>
+            <div class="field">
+              <label for="email">Email <span class="muted">(optional)</span></label>
+              <input type="email" id="email" name="email" autocomplete="email" data-validate="email" aria-describedby="email-err">
+              <p class="error" id="email-err"></p>
+            </div>
+          </div>
+          <div class="field">
+            <label for="address">Pickup address <span class="req" aria-hidden="true">*</span></label>
+            <input type="text" id="address" name="address" autocomplete="street-address" placeholder="Unit, street, area" data-validate="required" aria-describedby="address-err" required>
+            <p class="error" id="address-err"></p>
+          </div>
+          <div class="grid-2">
+            <div class="field">
+              <label for="postcode">Postcode <span class="req" aria-hidden="true">*</span></label>
+              <input type="text" id="postcode" name="postcode" autocomplete="postal-code" inputmode="numeric" maxlength="5" data-validate="required postcode" aria-describedby="postcode-err" required>
+              <p class="error" id="postcode-err"></p>
+            </div>
+            <div class="field">
+              <label for="pickup-date">Pickup date <span class="req" aria-hidden="true">*</span></label>
+              <input type="date" id="pickup-date" name="date" data-validate="future" aria-describedby="date-hint date-err" required>
+              <p class="hint" id="date-hint">Monday to Saturday, from tomorrow.</p>
+              <p class="error" id="date-err"></p>
+            </div>
+          </div>
+          <fieldset class="field" aria-describedby="window-err">
+            <legend>Time window <span class="req" aria-hidden="true">*</span></legend>
+            <div class="choice-row">
+              <label class="choice"><input type="radio" name="window" value="10am – 12pm" required aria-describedby="window-err"><span>10am – 12pm</span></label>
+              <label class="choice"><input type="radio" name="window" value="12pm – 3pm" required aria-describedby="window-err"><span>12pm – 3pm</span></label>
+              <label class="choice"><input type="radio" name="window" value="3pm – 6pm" required aria-describedby="window-err"><span>3pm – 6pm</span></label>
+            </div>
+            <p class="error" id="window-err"></p>
+          </fieldset>
+          <div class="field">
+            <span class="label" id="photos-l">Photos of your items <span class="muted">(optional)</span></span>
+            <label class="file-drop">
+              <svg class="ico" aria-hidden="true"><use href="#i-upload"/></svg>
+              <span><strong>Choose photos</strong> — up to 5, 5 MB each</span>
+              <span class="small muted">Helps us price working devices before we arrive.</span>
+              <input type="file" id="photos" name="photos" accept="image/*" multiple aria-labelledby="photos-l" aria-describedby="photos-err">
+            </label>
+            <ul class="file-list" data-file-list></ul>
+            <p class="error" id="photos-err"></p>
+          </div>
+          <div class="field">
+            <label for="notes">Anything we should know? <span class="muted">(optional)</span></label>
+            <textarea id="notes" name="notes" placeholder="Floor, lift access, parking, heavy items…"></textarea>
+          </div>
+          <div class="step-nav">
+            <button class="btn btn-outline" type="button" data-prev>Back</button>
+            <button class="btn btn-dark" type="button" data-next>Review booking <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+          </div>
+        </fieldset>
+
+        <!-- Step 3 -->
+        <fieldset class="book-step" aria-labelledby="s3-h" hidden>
+          <h2 id="s3-h" tabindex="-1">Check and confirm</h2>
+          <dl class="review-list" data-review></dl>
+          <p><button class="btn-text" type="button" data-goto="0">Edit items</button> · <button class="btn-text" type="button" data-goto="1">Edit pickup details</button></p>
+          <div class="field">
+            <label class="check"><input type="checkbox" id="consent" name="consent" required aria-describedby="consent-err"><span>I confirm the items are mine to dispose of and agree to be contacted about this pickup.</span></label>
+            <p class="error" id="consent-err"></p>
+          </div>
+          <div class="step-nav">
+            <button class="btn btn-outline" type="button" data-prev>Back</button>
+            <button class="btn btn-lime btn-lg" type="submit">Confirm pickup <svg class="ico" aria-hidden="true"><use href="#i-check"/></svg></button>
+          </div>
+          <p class="demo-note"><svg class="ico" aria-hidden="true"><use href="#i-info"/></svg><span>Demo site: confirming shows a sample confirmation. Your details stay in this browser tab and are not sent anywhere.</span></p>
+        </fieldset>
+      </form>
+
+      <div class="form-card form-success" data-book-done hidden>
+        <svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>
+        <h2 tabindex="-1">Pickup requested</h2>
+        <p>Reference <strong data-ref></strong> · <span data-done-when></span></p>
+        <p class="muted">In a live version, a coordinator would confirm on WhatsApp within one working hour.</p>
+        <div class="cta-row" style="justify-content:center">
+          <a class="btn btn-dark" href="#" data-ics><svg class="ico" aria-hidden="true"><use href="#i-calendar"/></svg>Add to calendar</a>
+          <a class="btn btn-outline" href="/">Back to home</a>
+        </div>
+        <p class="demo-note" style="text-align:left"><svg class="ico" aria-hidden="true"><use href="#i-info"/></svg><span>This is a concept site. No booking was created and no data was sent.</span></p>
+      </div>
+    </div>
+
+    <aside class="summary-card" aria-labelledby="sum-h">
+      <h2 id="sum-h">Your pickup</h2>
+      <ul class="summary-items" data-sum-items><li class="empty">No items yet</li></ul>
+      <p class="small" style="margin:0">Estimated payout</p>
+      <p class="summary-total" data-sum-total aria-live="polite">RM0</p>
+      <p class="small" style="color:#b9c6bf;margin:0">Confirmed by the crew at collection. Pickup is always free.</p>
+    </aside>
+  </div>
+</section>

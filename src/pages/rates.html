@@ -1,0 +1,55 @@
+<!--meta {"title":"E-waste rates — what we pay for old electronics | Kitaloop","description":"Search what Kitaloop pays for old laptops, servers, phones, TVs, printers and appliances, plus higher rates for working devices. Free Klang Valley pickup.","path":"/rates","nav":"rates","bodyClass":"page-rates"} -->
+<section class="page-hero">
+  <div class="wrap">
+    <p class="crumbs"><a href="/">Home</a> / Rates</p>
+    <h1>What we pay for your electronics</h1>
+    <p class="lead">Every rate is published here and on the crew's checklist. Search for an item, or estimate a whole load on the home page.</p>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="all-rates-h">
+  <div class="wrap">
+    <h2 id="all-rates-h" class="sr-only">All rates</h2>
+    <div class="rate-tools">
+      <div class="search">
+        <svg class="ico" aria-hidden="true"><use href="#i-search"/></svg>
+        <label for="rate-q" class="sr-only">Search items</label>
+        <input id="rate-q" type="search" placeholder="Search, e.g. laptop, TV, printer" autocomplete="off" data-rate-search aria-describedby="rate-count">
+      </div>
+      <p class="muted" id="rate-count" data-result-count aria-live="polite" style="margin:0"></p>
+    </div>
+    <div class="rate-groups">{{rates_all}}</div>
+    <p class="no-results" data-no-results hidden>No items match that search. Most electronics are still accepted — <a href="/book">book a pickup</a> and add a note, or <a href="/faq#accept">check the FAQ</a>.</p>
+  </div>
+</section>
+
+<section class="section section-tint" id="working" aria-labelledby="working-h">
+  <div class="wrap split">
+    <div>
+      <p class="eyebrow">Working devices</p>
+      <h2 id="working-h">Still switches on? It is worth more.</h2>
+      <p>Laptops, phones and monitors that power on and pass a quick check are refurbished instead of recycled, so they earn up to <strong>RM520</strong>.</p>
+      <a class="btn btn-dark" href="/book">Book and attach photos <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+    </div>
+    <ul class="commit-list">
+      <li><strong>Show it running</strong><span>Add a photo of the device switched on when you book.</span></li>
+      <li><strong>Include the charger</strong><span>Devices with chargers are tested on the spot and priced higher.</span></li>
+      <li><strong>Remove locks</strong><span>Sign out of Apple ID, Google and Windows accounts first.</span></li>
+      <li><strong>We still wipe it</strong><span>Every drive is wiped before resale, even if you reset it yourself.</span></li>
+    </ul>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="pricing-h">
+  <div class="wrap">
+    <div class="section-head">
+      <h2 id="pricing-h">How pricing works</h2>
+    </div>
+    <div class="cards-3">
+      <article class="card"><h3>Per item or per kg</h3><p>Large devices are priced per item. Small accessories and cables are weighed together on a calibrated scale.</p></article>
+      <article class="card"><h3>Model and condition</h3><p>The range covers age, model and missing parts. The crew confirms the exact figure before paying.</p></article>
+      <article class="card"><h3>No hidden fees</h3><p>Pickup, labour and data destruction are free. If you would rather donate, tick one box when booking.</p></article>
+    </div>
+    <p class="small muted" style="margin-top:1.5rem">{{rates_note}}</p>
+  </div>
+</section>
