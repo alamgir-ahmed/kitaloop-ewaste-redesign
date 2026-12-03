@@ -1,5 +1,7 @@
 # Kitaloop — E-waste website redesign & performance optimisation
 
+[**Live site**](https://kitaloop-ewaste-redesign.vercel.app) · [**Case study**](https://portfolio-sigma-one-2gn0jugkzy.vercel.app/projects/kitaloop-ewaste-redesign) · [Results](docs/03-results.md)
+
 A self-initiated **concept redesign** of an e-waste recycling business website, built to show that a polished, conversion-focused site can also be close to perfect on Google Lighthouse.
 
 - **Benchmark (reference) site:** [techwastesmsia.my](https://techwastesmsia.my/) — a real Klang Valley e-waste company. Used for research and as the performance baseline only.
@@ -7,7 +9,9 @@ A self-initiated **concept redesign** of an e-waste recycling business website, 
 - **Live site:** https://kitaloop-ewaste-redesign.vercel.app
 - **Case study:** https://portfolio-sigma-one-2gn0jugkzy.vercel.app/projects/kitaloop-ewaste-redesign
 
-> Rates, phone numbers and forms on the live site are placeholders. Forms validate and show a confirmation, but **nothing is sent anywhere**.
+> **Demo limitations:** rates, phone numbers and addresses on the live site are placeholders. Forms validate and show a confirmation, but **nothing is sent or stored anywhere**. Kitaloop has no connection to the reference company.
+
+![Kitaloop home page hero on desktop](docs/screenshots/after-desktop-hero.webp)
 
 ## Results (Google PageSpeed Insights, lab data, mobile)
 
@@ -35,6 +39,18 @@ Full numbers, report links and test conditions: [`docs/03-results.md`](docs/03-r
 | `/faq` | Grouped accordions, deep links (`/faq#data`), FAQPage structured data |
 | `/about` | Process, full QEHS policy, concept disclosure |
 | `/404` | Custom not-found page |
+
+## Screenshots
+
+| Payout estimator (`/rates`) | Booking review step (`/book`) |
+|---|---|
+| ![Instant payout estimator with a device list and total](docs/screenshots/after-desktop-estimator.webp) | ![Booking step 3: review summary before confirming](docs/screenshots/after-desktop-book-review.webp) |
+
+| Home on a phone | Booking step 1 on a phone |
+|---|---|
+| ![Kitaloop home page on a phone](docs/screenshots/after-mobile-hero.webp) | ![Booking step 1 on a phone](docs/screenshots/after-mobile-book-step1.webp) |
+
+More screenshots: [`docs/screenshots/`](docs/screenshots). Side-by-side comparisons with the reference site: [`docs/visual-audit/`](docs/visual-audit/README.md).
 
 ## Tech stack and why
 
@@ -66,20 +82,32 @@ docs/                  # audit, strategy, results, screenshots
 
 ## Run locally
 
-Requires Node 18+.
+Requires Node 18+. No environment variables are needed.
 
 ```bash
 npm run build          # writes dist/
 npm run preview        # builds, then serves http://localhost:4173
 ```
 
-Tests (optional, installs browsers tooling):
+End-to-end tests (optional; Playwright and axe-core are installed as dev tools only for testing):
 
 ```bash
 npm i -D playwright @axe-core/playwright
 npx playwright install chromium
 BASE=http://localhost:4173 node tests/e2e.mjs
 ```
+
+## Testing
+
+Recorded on 4 December 2026 (details in [`docs/03-results.md`](docs/03-results.md)):
+
+| Check | Result |
+|---|---|
+| Playwright end-to-end + axe-core: 6 pages, WCAG 2.1 AA + best-practice rules, 4 viewport widths, links, menu, tabs, estimator, booking validation and confirmation, rates search, FAQ deep link, enquiry form | 100 / 100 passed |
+| Local Lighthouse 13.7 (mobile), all 6 pages | 100 / 100 / 100 / 100 each |
+| Live PageSpeed Insights, home page (mobile and desktop) | 100 / 100 / 100 / 100 |
+
+Tested in Chromium only.
 
 ## Deploy (Vercel)
 
@@ -88,7 +116,8 @@ Import the repo in Vercel. `vercel.json` already sets **Build Command** `node bu
 ## Credits & licences
 
 - Code: MIT.
-- Space Grotesk font: SIL Open Font License 1.1 (via Fontsource).
-- Illustrations, icons and logo: original work for this project.
+- Fonts: Inter, Archivo and Montserrat, SIL Open Font License 1.1 (via Fontsource), subset to Basic Latin.
+- Photos: licensed from Unsplash; see [`docs/IMAGE-CREDITS.md`](docs/IMAGE-CREDITS.md).
+- Illustrations, icons, client logos, map and logo: original work for this project.
 
 Designed and built by **Alamgir Ahmed**.
